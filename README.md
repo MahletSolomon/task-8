@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Job Portal - User Authentication
+
+A Next.js application implementing user authentication with NextAuth.js, featuring signup, email verification, and login functionality.
+
+## Features
+
+- **User Signup**: Register new users with name, email, and password
+- **Email Verification**: OTP-based email verification after signup
+- **User Login**: Secure login with email and password using NextAuth.js
+- **Session Management**: JWT-based session handling
+- **Client-side Validation**: Form validation using React Hook Form
+
+## Tech Stack
+
+- **Framework**: Next.js 14 (App Router)
+- **Authentication**: NextAuth.js
+- **Form Handling**: React Hook Form
+- **Styling**: CSS Modules
+- **API**: REST API integration with external backend
 
 ## Getting Started
 
-First, run the development server:
-
+1. Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Run the development server:
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Screenshots
 
-## Learn More
+### Signup Page
+The signup page allows users to create a new account by providing their full name, email address, and password.
 
-To learn more about Next.js, take a look at the following resources:
+![Signup Page](./screenshots/signup.png)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Email Verification Page
+After signup, users receive an OTP code via email. They enter this 4-digit code to verify their email address.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+![Verify Email Page](./screenshots/verify_email.png)
 
-## Deploy on Vercel
+### Login Page
+Existing users can log in using their email and password. Upon successful authentication, users are redirected to the home page.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+![Login Page](./screenshots/login.png)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## API Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/signup` | POST | Register a new user |
+| `/verify-email` | POST | Verify email with OTP |
+| `/login` | POST | Authenticate user |
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── api/auth/[...nextauth]/  # NextAuth API route
+│   ├── login/                   # Login page
+│   ├── signup/                  # Signup page
+│   ├── verify-email/            # Email verification page
+│   ├── layout.tsx               # Root layout with providers
+│   └── page.tsx                 # Home page
+├── styles/
+│   └── auth.module.css          # Authentication styles
+└── types/
+    └── next-auth.d.ts           # NextAuth type declarations
+```
+
+## Security Features
+
+- Passwords are never stored client-side
+- Access tokens are stored securely in JWT sessions
+- Form validation prevents malformed data submission
+- Error messages don't reveal sensitive information
